@@ -1,495 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Velourix Theme Support</title>
+  <title>Velourix Theme Support</title>
 
-<style>
-  :root {
-    --ink: #1c1c1c;
-    --muted: #6b6b6b;
-    --line: #e4e0da;
-    --bg: #faf8f5;
-    --panel: #ffffff;
-    --accent: #8a6d5c;
-    --accent-soft: #f4ede8;
-    --error: #b3452e;
-    --success: #3f7a53;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    padding: 56px 20px 100px;
-  }
-
-  .wrap {
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  .brand {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .brand-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 36px;
-  }
-
-  h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 30px;
-    margin: 0 0 10px;
-    letter-spacing: -0.01em;
-  }
-
-  .lede {
-    font-size: 15px;
-    color: var(--muted);
-    margin: 0 0 32px;
-  }
-
-  .lede a {
-    color: var(--accent);
-  }
-
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 32px;
-  }
-
-  .field {
-    margin-bottom: 18px;
-  }
-
-  label {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 7px;
-  }
-
-  input,
-  textarea,
-  select {
-    width: 100%;
-    font-size: 14.5px;
-    font-family: inherit;
-    padding: 11px 13px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: #fff;
-    color: var(--ink);
-  }
-
-  input:focus,
-  textarea:focus,
-  select:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 130px;
-  }
-
-  .required-mark {
-    color: var(--accent);
-  }
-
-  .btn-submit {
-    width: 100%;
-    background: var(--ink);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 13px 20px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    margin-top: 6px;
-    transition: background 0.15s;
-  }
-
-  .btn-submit:hover {
-    background: #333;
-  }
-
-  .btn-submit:disabled {
-    background: #999;
-    cursor: not-allowed;
-  }
-
-  .status-message {
-    display: none;
-    font-size: 14px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    margin-top: 16px;
-  }
-
-  .status-message.success {
-    display: block;
-    background: #eaf5ee;
-    color: var(--success);
-    border: 1px solid #cfe8d8;
-  }
-
-  .status-message.error {
-    display: block;
-    background: #fbeae6;
-    color: var(--error);
-    border: 1px solid #f2cfc4;
-  }
-
-  .alt-contact {
-    margin-top: 28px;
-    font-size: 13.5px;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  .alt-contact a {
-    color: var(--accent);
-  }
-
-  @media (max-width: 600px) {
-    body {
-      padding: 35px 16px 70px;
+  <style>
+    :root {
+      --ink: #1c1c1c;
+      --muted: #6b6b6b;
+      --line: #e4e0da;
+      --bg: #faf8f5;
+      --panel: #ffffff;
+      --accent: #8a6d5c;
+      --accent-soft: #f4ede8;
+      --error: #b3452e;
+      --success: #3f7a53;
     }
 
-    .panel {
-      padding: 22px 18px;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 56px 20px 100px;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
     }
 
     h1 {
-      font-size: 27px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
     }
-  }
-</style>
+
+    .lede {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 32px;
+    }
+
+    .lede a {
+      color: var(--accent);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      font-size: 14.5px;
+      font-family: inherit;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .required-mark {
+      color: var(--accent);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-submit:hover {
+      background: #333;
+    }
+
+    .btn-submit:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      display: none;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    .status-message.success {
+      display: block;
+      background: #eaf5ee;
+      color: var(--success);
+      border: 1px solid #cfe8d8;
+    }
+
+    .status-message.error {
+      display: block;
+      background: #fbeae6;
+      color: var(--error);
+      border: 1px solid #f2cfc4;
+    }
+
+    .alt-contact {
+      margin-top: 28px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .alt-contact a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 35px 16px 70px;
+      }
+
+      .panel {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="wrap">
+  <div class="wrap">
 
-  <div class="brand">Velourix</div>
-  <div class="brand-sub">Theme support</div>
+    <div class="brand">Velourix</div>
+    <div class="brand-sub">Theme support</div>
 
-  <h1>Get in touch</h1>
+    <h1>Get in touch</h1>
 
-  <p class="lede">
-    Have a question about setup, customization, or run into an issue with the
-    Velourix theme? Send us the details below and we'll get back to you.
-    You can also check the
-    <a href="#" target="_blank">theme documentation</a>
-    first — many setup questions are answered there.
-  </p>
+    <p class="lede">
+      Have a question about setup, customization, or run into an issue with the
+      Velourix theme? Send us the details below and we'll get back to you.
+      You can also check the
+      <a href="#" target="_blank">theme documentation</a>
+      first — many setup questions are answered there.
+    </p>
 
-  <div class="panel">
+    <div class="panel">
 
-    <form
-      id="supportForm"
-      action="https://api.web3forms.com/submit"
-      method="POST"
-    >
+      <form id="supportForm" action="https://api.web3forms.com/submit" method="POST">
 
-      <!-- Web3Forms Access Key -->
-      <input
-        type="hidden"
-        name="access_key"
-        value="26cff9a9-33f9-4a48-9456-ce6bf6445c0b"
-      >
+        <!-- Web3Forms Access Key -->
+        <input type="hidden" name="access_key" value="26cff9a9-33f9-4a48-9456-ce6bf6445c0b">
 
-      <!-- Email subject -->
-      <input
-        type="hidden"
-        name="subject"
-        value="Velourix Theme Support Request"
-      >
+        <!-- Email subject -->
+        <input type="hidden" name="subject" value="Velourix Theme Support Request">
 
-      <!-- Sender source -->
-      <input
-        type="hidden"
-        name="from_name"
-        value="Velourix Theme Support"
-      >
+        <!-- Sender source -->
+        <input type="hidden" name="from_name" value="Velourix Theme Support">
 
-      <!-- Honeypot -->
-      <input
-        type="checkbox"
-        name="botcheck"
-        style="display:none"
-        tabindex="-1"
-        autocomplete="off"
-      >
+        <!-- Honeypot -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-      <div class="field">
-        <label for="name">
-          Name <span class="required-mark">*</span>
-        </label>
+        <div class="field">
+          <label for="name">
+            Name <span class="required-mark">*</span>
+          </label>
 
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          autocomplete="name"
-          placeholder="Your name"
-        >
-      </div>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+        </div>
 
-      <div class="field">
-        <label for="email">
-          Email <span class="required-mark">*</span>
-        </label>
+        <div class="field">
+          <label for="email">
+            Email <span class="required-mark">*</span>
+          </label>
 
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          autocomplete="email"
-          placeholder="you@example.com"
-        >
-      </div>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
 
-      <div class="field">
-        <label for="store_url">
-          Store URL
-        </label>
+        <div class="field">
+          <label for="store_url">
+            Store URL
+          </label>
 
-        <input
-          type="url"
-          id="store_url"
-          name="store_url"
-          placeholder="https://yourstore.myshopify.com"
-        >
-      </div>
+          <input type="url" id="store_url" name="store_url" placeholder="https://yourstore.myshopify.com">
+        </div>
 
-      <div class="field">
-        <label for="topic">
-          Topic
-        </label>
+        <div class="field">
+          <label for="topic">
+            Topic
+          </label>
 
-        <select id="topic" name="topic">
+          <select id="topic" name="topic">
 
-          <option value="Setup / customization question">
-            Setup / customization question
-          </option>
+            <option value="Setup / customization question">
+              Setup / customization question
+            </option>
 
-          <option value="Bug or unexpected behavior">
-            Bug or unexpected behavior
-          </option>
+            <option value="Bug or unexpected behavior">
+              Bug or unexpected behavior
+            </option>
 
-          <option value="Feature request">
-            Feature request
-          </option>
+            <option value="Feature request">
+              Feature request
+            </option>
 
-          <option value="Other">
-            Other
-          </option>
+            <option value="Other">
+              Other
+            </option>
 
-        </select>
-      </div>
+          </select>
+        </div>
 
-      <div class="field">
-        <label for="message">
-          Message <span class="required-mark">*</span>
-        </label>
+        <div class="field">
+          <label for="message">
+            Message <span class="required-mark">*</span>
+          </label>
 
-        <textarea
-          id="message"
-          name="message"
-          required
-          placeholder="Describe what you're seeing or what you need help with. Include a screenshot link if relevant."
-        ></textarea>
-      </div>
+          <textarea id="message" name="message" required placeholder="Describe what you're seeing or what you need help with. Include a screenshot link if relevant."></textarea>
+        </div>
 
-      <!-- Web3Forms hCaptcha -->
-      <div
-        class="h-captcha"
-        data-captcha="true"
-        style="margin-bottom:18px;"
-      ></div>
+        <!-- Web3Forms hCaptcha -->
+        <div class="h-captcha" data-captcha="true" style="margin-bottom:18px;"></div>
 
-      <button
-        type="submit"
-        class="btn-submit"
-        id="submitBtn"
-      >
-        Send message
-      </button>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          Send message
+        </button>
 
-      <div
-        class="status-message"
-        id="statusMessage"
-        role="status"
-        aria-live="polite"
-      ></div>
+        <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
 
-    </form>
+      </form>
+
+    </div>
+
+    <p class="alt-contact">
+      You can also reach us directly at
+      <a href="mailto:mumair.wixpa@gmail.com">
+        mumair.wixpa@gmail.com
+      </a>
+    </p>
 
   </div>
 
-  <p class="alt-contact">
-    You can also reach us directly at
-    <a href="mailto:support@example.com">
-      support@example.com
-    </a>
-  </p>
 
-</div>
+  <!-- Web3Forms hCaptcha -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
 
 
-<!-- Web3Forms hCaptcha -->
-<script
-  src="https://web3forms.com/client/script.js"
-  async
-  defer
-></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
 
+      const form = document.getElementById("supportForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusMessage = document.getElementById("statusMessage");
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+      form.addEventListener("submit", async function(event) {
 
-  const form = document.getElementById("supportForm");
-  const submitBtn = document.getElementById("submitBtn");
-  const statusMessage = document.getElementById("statusMessage");
-
-  form.addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-    /*
-     * Check hCaptcha before submission.
-     */
-    const captchaResponse = form.querySelector(
-      '[name="h-captcha-response"]'
-    );
-
-    if (!captchaResponse || !captchaResponse.value) {
-
-      statusMessage.className = "status-message error";
-
-      statusMessage.textContent =
-        "Please complete the captcha before sending.";
-
-      return;
-    }
-
-
-    /*
-     * Loading state
-     */
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
-
-    statusMessage.className = "status-message";
-    statusMessage.textContent = "";
-
-
-    /*
-     * Collect form data
-     */
-    const formData = new FormData(form);
-
-
-    try {
-
-      const response = await fetch(
-        "https://api.web3forms.com/submit",
-        {
-          method: "POST",
-
-          headers: {
-            Accept: "application/json"
-          },
-
-          body: formData
-        }
-      );
-
-
-      const result = await response.json();
-
-
-      if (response.ok && result.success) {
-
-        statusMessage.className =
-          "status-message success";
-
-        statusMessage.textContent =
-          "Thanks — your message has been sent. We'll get back to you soon.";
+        event.preventDefault();
 
         /*
-         * Clear fields
+         * Check hCaptcha before submission.
          */
-        form.reset();
+        const captchaResponse = form.querySelector(
+          '[name="h-captcha-response"]'
+        );
+
+        if (!captchaResponse || !captchaResponse.value) {
+
+          statusMessage.className = "status-message error";
+
+          statusMessage.textContent =
+            "Please complete the captcha before sending.";
+
+          return;
+        }
 
 
         /*
-         * Reset hCaptcha after successful submission
+         * Loading state
          */
-        if (
-          typeof window.hcaptcha !== "undefined" &&
-          typeof window.hcaptcha.reset === "function"
-        ) {
-          window.hcaptcha.reset();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        statusMessage.className = "status-message";
+        statusMessage.textContent = "";
+
+
+        /*
+         * Collect form data
+         */
+        const formData = new FormData(form);
+
+
+        try {
+
+          const response = await fetch(
+            "https://api.web3forms.com/submit", {
+              method: "POST",
+
+              headers: {
+                Accept: "application/json"
+              },
+
+              body: formData
+            }
+          );
+
+
+          const result = await response.json();
+
+
+          if (response.ok && result.success) {
+
+            statusMessage.className =
+              "status-message success";
+
+            statusMessage.textContent =
+              "Thanks — your message has been sent. We'll get back to you soon.";
+
+            /*
+             * Clear fields
+             */
+            form.reset();
+
+
+            /*
+             * Reset hCaptcha after successful submission
+             */
+            if (
+              typeof window.hcaptcha !== "undefined" &&
+              typeof window.hcaptcha.reset === "function"
+            ) {
+              window.hcaptcha.reset();
+            }
+
+          } else {
+
+            statusMessage.className =
+              "status-message error";
+
+            statusMessage.textContent =
+              result.message ||
+              "Something went wrong. Please try again.";
+
+          }
+
+        } catch (error) {
+
+          console.error("Web3Forms submission error:", error);
+
+          statusMessage.className =
+            "status-message error";
+
+          statusMessage.textContent =
+            "Something went wrong. Please check your internet connection and try again.";
+
+        } finally {
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send message";
+
         }
 
-      } else {
+      });
 
-        statusMessage.className =
-          "status-message error";
-
-        statusMessage.textContent =
-          result.message ||
-          "Something went wrong. Please try again.";
-
-      }
-
-    } catch (error) {
-
-      console.error("Web3Forms submission error:", error);
-
-      statusMessage.className =
-        "status-message error";
-
-      statusMessage.textContent =
-        "Something went wrong. Please check your internet connection and try again.";
-
-    } finally {
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Send message";
-
-    }
-
-  });
-
-});
-</script>
+    });
+  </script>
 
 </body>
+
 </html>
